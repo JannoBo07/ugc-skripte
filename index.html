@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UGC-Startpaket: Formate und Skripte</title>
+<meta name="claude:search" content="Handyseite für UGC-Einsteiger mit sieben Übungsformaten für Kurzvideos auf Deutsch. Pro Video zum Aufklappen: Skript zum Kopieren, Text für oben im Bild, kurze Tipps und Referenzvideos, dazu der Workflow-Teil. Ultra minimalistisch in Schwarz, Weiß und Grau wie eine Checkliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#f0f0f0);--mut:light-dark(#858585,#929292);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:640px;margin:0 auto;padding:44px 22px 64px}
+.lab{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.grp{margin:0 0 52px}
+ol.num{margin:0;padding:0;list-style:none;counter-reset:n}
+ol.num>li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;gap:10px;margin:0 0 10px}
+ol.num>li::before{content:counter(n);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="w">
+
+<style>
+.top{font-size:13px;color:var(--mut);margin:0 0 8px}
+.intro{margin:0 0 44px}
+</style>
+<p class="top">Higgsfield UGC · Skripte</p>
+<p class="intro">Tippe dein Video an. Alle Skripte sind auf Deutsch, die Referenzvideos auf Englisch.</p>
+
+<style>
+.row{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:30px 1fr 16px;gap:10px;align-items:center;min-height:68px;padding:12px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{font-size:20px;font-weight:700}
+summary .t{font-weight:600;line-height:1.3}
+summary .k{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:3px}
+summary .i{width:12px;height:12px;justify-self:end;position:relative}
+summary .i::before,summary .i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.5px;background:var(--ink);transition:transform .2s}
+summary .i::after{transform:rotate(90deg)}
+details[open] summary .i::after{transform:rotate(0)}
+summary:focus-visible,.cp:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.body{padding:6px 0 36px 40px}
+.blk{margin:0 0 28px}
+.blk:last-child{margin-bottom:0}
+.blk .lab{margin-bottom:10px}
+.blk>p{margin:0}
+.say{background:var(--soft);padding:18px 18px 16px}
+.say p{margin:0 0 14px}
+.say span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.cp{font:600 15px Archivo,system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;padding:0 18px;min-height:44px;cursor:pointer}
+ul.pick,ul.mat{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+ul.pick li{padding:11px 0;border-bottom:1px solid var(--line);font-weight:600}
+ul.mat li{border-bottom:1px solid var(--line)}
+ul.mat a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;text-decoration:none}
+ul.mat a::after{content:"↗";color:var(--mut)}
+ul.tips{margin:0;padding:0 0 0 18px}
+ul.tips li{margin:0 0 8px;padding-left:4px}
+.wf{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){.body{padding-left:0}}
+</style>
+<section class="grp">
+<p class="lab">Kommt in fast jedes Video</p>
+<div class="row" id="wf"></div>
+</section>
+
+<section class="grp">
+<p class="lab">Deine 7 Videos</p>
+<div class="row" id="formats"></div>
+</section>
+
+</main>
+
+<script>
+{
+const C='https://cdn.launchpointhq.com/campaigns/',A=C+'56aa941c-65a1-430a-86cd-80ca86e55348/brief-resources/',B=C+'9d47ae4f-d3ad-4696-8111-582a6e5903ce/brief-resources/';
+const W='{W}';
+const WF={id:'workflow',n:'W',name:'Workflow-Teil',kind:'Laptop-Bildschirm abfilmen',
+ say:[['Teil 1','Du musst nur einen Screenshot vom viralen Video machen. Dann gehst du auf higgsfield.ai/mcp und klickst auf Connect.'],['Teil 2','Jetzt sind Higgsfield und Claude verbunden. Häng den Screenshot an und füg den Prompt so ein.'],['Teil 3','Achte darauf, dass das Modell Higgsfield Happy Wan ist. Das ist ihr neuestes Modell, mit der besten Qualität zum günstigsten Preis.'],['Teil 4','Jetzt lässt du es laufen, und in ein paar Minuten macht dir Claude mehrere Videos genau wie dieses. Poste sie auf allen Plattformen und lass die Views kommen.']],
+ hooks:[],
+ tips:['Den Bildschirm mit dem Handy abfilmen, keine Screenshots mit schwarzen Rändern.','Einmal sauber drehen und dann in jedes Video schneiden.'],
+ refs:[]};
+const F=[
+{id:'f1',n:1,name:'„watch this…“',kind:'Hook + Workflow',
+ say:[['Hook','Schau dir das an.'],['Schluss','Kommentiere „CLAUDE“ und ich schick dir meinen kompletten Workflow.']],
+ hooks:['Claude + YouTube Shorts = 20.000 $/Monat','Claude + Faceless YouTube = 20.000 $/Monat'],
+ tips:['Beim Hook nach oben auf den Text zeigen.','Hook, dann '+W+', dann Schluss.'],
+ refs:[['Referenzvideo 1',B+'4268447b-b9fa-40c1-95eb-24558c23cb24.mp4'],['Referenzvideo 2',B+'490d123f-e17b-4ac0-8514-53db2d15945c.mp4']]},
+{id:'f2',n:2,name:'„how is this legal“',kind:'Text-Hook + Workflow',
+ say:[['Hook','Wie ist das bitte legal?'],['Schluss','Kommentiere „CLAUDE“ und ich schick dir meinen kompletten Workflow.']],
+ hooks:['Claude + YouTube Shorts = 20.000 $/Monat','Claude + Pinterest = 20.000 $/Monat','Claude + Immobilien = 20.000 $/Monat','Claude + KI-Affiliate = 20.000 $/Monat'],
+ tips:['Den Hook ehrlich überrascht sagen.','Hook, dann '+W+', dann Schluss.'],
+ refs:[['Referenzvideo',A+'0513da04-02be-4e5b-8bdb-5a71744d7038.mp4']]},
+{id:'f3',n:3,name:'„claude made me rich and i’m scared“',kind:'Talking Head',
+ say:[['Hook','Ich hab gerade einen Weg gefunden, mit Claude richtig viel Geld zu verdienen. Aber ehrlich gesagt hab ich ein bisschen Angst, dir das zu zeigen. Denn wenn ich das tue, kopieren mich ganz viele, werden richtig reich, und für mich wird es schwerer. Wenn dieser Post Aufmerksamkeit bekommt, lösche ich ihn wieder. Aber das musst du sehen.'],['Schluss','Kommentiere „CLAUDE“ und ich schick dir meinen kompletten Workflow.']],
+ hooks:['Claude hat mich reich gemacht und ich hab Angst'],
+ tips:['Zögerlich und etwas ängstlich sprechen, man muss es in deinen Augen sehen.','Ruhige Musik leise drunterlegen.','Hook, dann '+W+', dann Schluss.'],
+ refs:[['Referenzvideo 1',B+'302b0a81-47ae-48f2-864d-6d865a2758f5.mp4'],['Referenzvideo 2',B+'70b3b34b-e1bb-462a-a7dd-a71900763a94.mp4']]},
+{id:'f4',n:4,name:'Fourth Wall Break',kind:'Talking Head + B-Roll',
+ say:[['Teil 1','So viel Zeit hast du noch, bis das neue Jahr beginnt.'],['Teil 2','Und so viel Zeit hast du noch, um eine Fähigkeit zu lernen, mit der du jeden Monat 10.000 Dollar verdienen kannst.'],['Teil 3','Aber ich weiß, dass so viel in dir steckt, denn … du hast noch nicht weitergescrollt.'],['Teil 4','Hör mir kurz zu. Ich zeig dir jetzt, wie jemand, den ich sehr gut kenne, jeden Monat Zehntausende mit KI-Faceless-YouTube-Kanälen verdient. So geht’s.'],['Schluss','Kommentiere „CLAUDE“ und du bekommst den kompletten Guide.']],
+ hooks:[],
+ tips:['Bei „so viel Zeit“ nach oben zeigen, dort kommt der Countdown hin. Bei „so viel in dir steckt“ auf dich zeigen.','Bei „So geht’s“ direkt in den '+W+' schneiden.','Nur bis 31. Dezember drehbar, der Countdown läuft bis Neujahr.'],
+ refs:[['Referenzvideo',A+'520060e6-8e12-4de8-b6f9-a16104bcb5e0.mp4'],['Countdown-Generator','https://countdown-to-2027-seven.vercel.app/']]},
+{id:'f5',n:5,name:'AI LARP + Workflow',kind:'Split-Screen',
+ say:[['Beispiel Reise','Remote arbeiten fühlt sich anders an, wenn dein Büro auf Bali ist. Tag 47, und ich geh nie wieder zurück.'],['Schluss','Wenn du eine komplette Anleitung willst, wie du das für ein paar Cent machst, kommentiere „LARP“ und ich schick sie dir.']],
+ hooks:['AI LARP IST PRAKTISCH GRATIS','AI LARP IST ZURÜCK'],
+ tips:['Erst das Original in deiner echten Umgebung drehen, dann die KI-Version mit Higgsfield in Claude machen.','Oben die KI-Version mit Label „AI Generated“, unten das Original mit „Original“.','Der LARP-Teil dauert nur 7 bis 10 Sekunden.'],
+ refs:[['Referenzvideo',A+'0da4300e-5f83-41ef-9efd-4c8db9f26b7c.mp4'],['Anleitung + Labels','https://mcp-overlay-studio.vercel.app/walkthrough.html']]},
+{id:'f6',n:6,name:'„Guess how much this cost to make“',kind:'Showcase + Edit',
+ say:[['Hook','Rate mal, was dieses KI-Video gekostet hat. Du kommst bestimmt nicht drauf.'],['Twist','Mit einem der großen KI-Videomodelle wäre es wahrscheinlich einer dieser drei Preise. Aber mit Higgsfield Happy Wan hat dieses Video nur X Dollar gekostet.'],['Beweis','Schau dir die zwei Clips an. Gleiches Ergebnis, aber der eine hat X Dollar gekostet und der andere X Dollar.'],['Schluss','Wenn du KI für Videos nutzt, geh jetzt auf Higgsfield oder kommentiere „HIGGS“ und ich schick dir den Link.']],
+ hooks:['WAS HAT DIESES KI-VIDEO GEKOSTET?'],
+ tips:['Zwei gleiche Clips machen, einen mit Happy Wan und einen mit einem anderen Modell. Für X die echten Preise einsetzen.','Vier Preise einblenden, still reagieren, drei falsche wegnehmen, dann beide Clips nebeneinander.'],
+ refs:[['Referenzvideo (altes Modell, nur für den Schnitt)',A+'ef61890b-8d6b-46b4-91bd-e54cecc398a8.mp4']]},
+{id:'f7',n:7,name:'Astra One Shot Edit',kind:'Hook + Edit + Talking Head',
+ say:[['Schluss','Kommentiere „ASTRA“ und ich schick dir den Link.']],
+ hooks:['ICH SCHNEIDE NIE WIEDER SELBST (ASTRA 6.3)','KI-VIDEOS 2026 (ASTRA 6.3)'],
+ tips:['Kurz am Laptop auf Play klicken, direkt danach startet der fertige Edit.','Drei kurze Ausschnitte, dann J-Cut: deine Stimme startet, bevor dein Gesicht kommt.','Das komplette Astra-Briefing bekommst du von Jano.'],
+ refs:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const step=s=>esc(s).split(W).join('<a class="wf" href="#workflow">Workflow-Teil</a>');
+const card=f=>`<details id="${f.id}"><summary><span class="n">${f.n}</span><span class="t">${esc(f.name)}<span class="k">${esc(f.kind)}</span></span><span class="i" aria-hidden="true"></span></summary>
+<div class="body">
+<div class="blk"><p class="lab">Skript</p><div class="say" data-copy>${f.say.map(([l,t])=>`<p><span>${esc(l)}</span>${esc(t)}</p>`).join('')}</div></div>
+${f.hooks.length?`<div class="blk"><p class="lab">Text oben im Bild${f.hooks.length>1?' · einen auswählen':''}</p><ul class="pick">${f.hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`:''}
+<div class="blk"><p class="lab">Tipps</p><ul class="tips">${f.tips.map(t=>`<li>${step(t)}</li>`).join('')}</ul></div>
+${f.refs.length?`<div class="blk"><p class="lab">Referenz</p><ul class="mat">${f.refs.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}
+</div></details>`;
+document.getElementById('wf').innerHTML=card(WF);
+document.getElementById('formats').innerHTML=F.map(card).join('');
+for(const el of document.querySelectorAll('[data-copy]')){
+ const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='Text kopieren';
+ b.addEventListener('click',async()=>{const t=[...el.querySelectorAll('p')].map(p=>p.lastChild.textContent).join('\n\n');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert'}catch(e){b.textContent='Bitte markieren und kopieren'}setTimeout(()=>b.textContent='Text kopieren',1800)});
+ el.appendChild(b);
+}
+const go=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
